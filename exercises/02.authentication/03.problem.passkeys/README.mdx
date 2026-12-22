@@ -19,9 +19,13 @@ Naturally, you'd have to create and store both of those in their correct places 
 
 🐨 Then, in <InlineFile filename="./tests/e2e/authentication-passkeys.test.ts">`tests/e2e/authentication-passkeys.test.ts`</InlineFile>, work on another helper, this side for the browser side of things, called `createWebAuthnClient()`. You'll tap into Chrome DevTools Protocol and the underlying `WebAuthn` APIs to create a virtual authenticator to pair with your test passkey.
 
+🐨 In `createWebAuthnClient()`, call `await session.send('WebAuthn.enable')` before adding the virtual authenticator.
+
 🐨 And, finally, having all the pieces you need, write a few test cases covering the passkey authentication flow. You are primarily interested in the following:
 
 1. Successful authentication flow with a passkey;
 1. Failed authentication flow with a passkey (error handling).
+
+🐨 In the `authenticates using an existing passkey` test, use `await session.send('WebAuthn.addCredential', { ... })` with the `authenticatorId` and the test passkey's credential before clicking "Login with a passkey".
 
 Give it your best and see you on the other side!
